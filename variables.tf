@@ -9,19 +9,19 @@ variable "aws_region" {
 variable "project_name" {
   description = "Name of the project"
   type        = string
-  default     = "aws-terraform-learning"
+  default     = "aws-tf-learning"
 }
 
 variable "environment" {
-  description = "Environment name (dev, staging, prod)"
+  description = "Environment name (dev, test, prod)"
   type        = string
-  default     = "dev"
+  default     = "sri-dev"
 }
 
 variable "domain_name" {
   description = "Domain name for the website (optional)"
   type        = string
-  default     = ""
+  default     = "sri-aws-tf"
 }
 
 variable "vpc_cidr" {
