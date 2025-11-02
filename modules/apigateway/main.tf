@@ -1,6 +1,4 @@
-# API Gateway for Lambda functions
-
-# API Gateway REST API
+# API Gateway -- REST API
 resource "aws_api_gateway_rest_api" "main" {
   name        = "${var.project_name}-${var.environment}-api"
   description = "API for ${var.project_name} website"
@@ -15,74 +13,27 @@ resource "aws_api_gateway_rest_api" "main" {
   }
 }
 
-# CORS Configuration
-resource "aws_api_gateway_method" "options" {
-  rest_api_id   = aws_api_gateway_rest_api.main.id
-  resource_id   = aws_api_gateway_rest_api.main.root_resource_id
-  http_method   = "OPTIONS"
-  authorization = "NONE"
-}
-
-resource "aws_api_gateway_integration" "options" {
-  rest_api_id = aws_api_gateway_rest_api.main.id
-  resource_id = aws_api_gateway_rest_api.main.root_resource_id
-  http_method = aws_api_gateway_method.options.http_method
-  type        = "MOCK"
-
-  request_templates = {
-    "application/json" = jsonencode({
-      statusCode = 200
-    })
-  }
-}
-
-resource "aws_api_gateway_method_response" "options" {
-  rest_api_id = aws_api_gateway_rest_api.main.id
-  resource_id = aws_api_gateway_rest_api.main.root_resource_id
-  http_method = aws_api_gateway_method.options.http_method
-  status_code = "200"
-
-  response_parameters = {
-    "method.response.header.Access-Control-Allow-Headers" = true
-    "method.response.header.Access-Control-Allow-Methods" = true
-    "method.response.header.Access-Control-Allow-Origin"  = true
-  }
-}
-
-resource "aws_api_gateway_integration_response" "options" {
-  rest_api_id = aws_api_gateway_rest_api.main.id
-  resource_id = aws_api_gateway_rest_api.main.root_resource_id
-  http_method = aws_api_gateway_method.options.http_method
-  status_code = aws_api_gateway_method_response.options.status_code
-
-  response_parameters = {
-    "method.response.header.Access-Control-Allow-Headers" = "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token'"
-    "method.response.header.Access-Control-Allow-Methods" = "'OPTIONS,POST'"
-    "method.response.header.Access-Control-Allow-Origin"  = "'*'"
-  }
-}
-
 # Contact Form Endpoint
-resource "aws_api_gateway_resource" "contact" {
-  rest_api_id = aws_api_gateway_rest_api.main.id
-  parent_id   = aws_api_gateway_rest_api.main.root_resource_id
-  path_part   = "contact"
+resource "aws_api_gateway_resource" "contact" {   //creating a new API path in API Gateway called /contact
+  rest_api_id = aws_api_gateway_rest_api.main.id  //connecting this new path to main API
+  parent_id   = aws_api_gateway_rest_api.main.root_resource_id  //says this path will be under the main root URL
+  path_part   = "contact"   //Sets the URL part. For example, if my API is https://abc123.execute-api.com, this will create https://abc123.execute-api.com/contact.
 }
 
 resource "aws_api_gateway_method" "contact_post" {
-  rest_api_id   = aws_api_gateway_rest_api.main.id
+  rest_api_id   = aws_api_gateway_rest_api.main.id   
   resource_id   = aws_api_gateway_resource.contact.id
-  http_method   = "POST"
-  authorization = "NONE"
+  http_method   = "POST"  //means users can send data to /contact.
+  authorization = "NONE"  //means anyone can send data without logging in.
 }
 
 resource "aws_api_gateway_integration" "contact_post" {
   rest_api_id = aws_api_gateway_rest_api.main.id
   resource_id = aws_api_gateway_resource.contact.id
   http_method = aws_api_gateway_method.contact_post.http_method
-  integration_http_method = "POST"
-  type                   = "AWS_PROXY"
-  uri                    = var.contact_form_lambda_invoke_arn
+  integration_http_method = "POST"       //means the API will call the Lambda with POST
+  type = "AWS_PROXY"  //tells API Gateway to pass the request directly to the Lambda.
+  uri = var.contact_form_lambda_invoke_arn
 }
 
 
@@ -99,16 +50,14 @@ resource "aws_lambda_permission" "contact_form" {
 # API Gateway Deployment
 resource "aws_api_gateway_deployment" "main" {
   depends_on = [
-    aws_api_gateway_integration.contact_post,
-    aws_api_gateway_integration.options
+    aws_api_gateway_integration.contact_post
   ]
 
   rest_api_id = aws_api_gateway_rest_api.main.id
-  stage_name  = var.environment
 
-  lifecycle {
-    create_before_destroy = true
-  }
+  # lifecycle {
+  #   create_before_destroy = true
+  # }
 }
 
 # API Gateway Stage

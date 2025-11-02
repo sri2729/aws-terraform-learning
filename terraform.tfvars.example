@@ -2,8 +2,8 @@
 # Copy this to terraform.tfvars and customize the values
 
 aws_region   = "us-east-1"
-project_name = "aws-terraform-learning"
-environment  = "dev"
+project_name = "aws-tf-learning"
+environment  = "sri_dev"
 domain_name  = ""  # Optional: your domain name
 
 # VPC Configuration

@@ -13,7 +13,7 @@ variable "environment" {
 variable "domain_name" {
   description = "Domain name for the website (optional)"
   type        = string
-  default     = ""
+  default     = "sri-aws-tf"
 }
 
 variable "s3_bucket_id" {
@@ -31,7 +31,7 @@ variable "s3_bucket_arn" {
   type        = string
 }
 
-variable "waf_web_acl_arn" {
-  description = "ARN of the WAF Web ACL"
+variable "waf_web_acl_id" {
+  description = "ID of the WAF Web ACL"
   type        = string
 }

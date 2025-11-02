@@ -13,5 +13,5 @@ variable "environment" {
 variable "domain_name" {
   description = "Domain name for the website (optional)"
   type        = string
-  default     = ""
+  default     = "sri-aws-tf"
 }
