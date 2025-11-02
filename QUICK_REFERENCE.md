@@ -42,10 +42,10 @@ aws cloudfront create-invalidation --distribution-id EC4FN4ODXHCUZ --paths "/*"
 ```
 
 ### **Cost Management**
-```bash
+<!-- ```bash
 ./shutdown.sh      # Stop billing ($0/month)
 ./restart.sh       # Restart for interview (~$45/month)
-```
+``` -->
 
 ---
 

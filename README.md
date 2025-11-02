@@ -237,37 +237,9 @@ This project provides hands-on experience with:
 
 ---
 
-## 🤝 **Contributing**
-
-This is a learning project, but contributions are welcome! Please feel free to:
-
-- 🐛 Report bugs or issues
-- 💡 Suggest improvements or new features
-- 📖 Improve documentation
-- 🔧 Add new modules or services
-
----
-
 ## 📄 **License**
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
----
-
-## 👨‍💻 **Author**
-
-**Sri Shakthi**
-- 📧 Email: shakthisri2729@gmail.com
-- 💼 LinkedIn: [Your LinkedIn Profile]
-- 🐙 GitHub: [Your GitHub Profile]
-
----
-
-## 🙏 **Acknowledgments**
-
-- AWS Free Tier for providing resources for learning
-- Terraform community for excellent documentation
-- HashiCorp for creating amazing Infrastructure as Code tools
 
 ---
 
@@ -279,11 +251,3 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 ![GitHub pull requests](https://img.shields.io/github/issues-pr/yourusername/aws-terraform-learning)
 
 ---
-
-<div align="center">
-
-**⭐ Star this repository if you found it helpful!**
-
-Made with ❤️ for the DevOps community
-
-</div>
